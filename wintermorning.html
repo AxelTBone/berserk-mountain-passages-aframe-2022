@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+    <script src="https://cdn.rawgit.com/donmccurdy/aframe-extras/v3.13.1/dist/aframe-extras.min.js"></script>
+    <script src="https://unpkg.com/aframe-particle-system-component@1.0.x/dist/aframe-particle-system-component.min.js"></script>
+    <script src="js/aframe.main.js"></script>
+    <title>The Mountain: Winter Morning</title>
+    <!-- This is the third webpage -->
+</head>
+<body>
+    <a-scene theme
+    blizzard
+    shadow="type: pcfsoft">
+        <a-assets>
+            <a-asset-item id="mountain" response-type="arraybuffer" src="models/snow_mountain3/scene.gltf"></a-asset-item>
+            <a-asset-item id="spawn" response-type="arraybuffer" src="models/magic_ring_-_blue/scene.gltf"></a-asset-item>
+            <a-asset-item id="dragonslayer" response-type="arraybuffer" src="models/berserk_dragon_slayer/scene.gltf"></a-asset-item>
+            <a-asset-item id="stand" response-type="arraybuffer" src="models/book_stand/scene.gltf"></a-asset-item>
+            <a-asset-item id="campfire" response-type="arraybuffer" src="models/camp/scene.gltf"></a-asset-item>
+            <video id="berserkVideo" src="videos/berserkVideo.mp4" loop="true"></video>
+            <audio id="lexiconHumming" src="audio/lexiconHumming.mp3"></audio>
+            <audio id="slayerCLANG" src="audio/slayerCLANG.mp3"></audio>
+            <audio id="puckSFX" src="audio/puck.mp3"></audio>
+            <audio id="fire" src="audio/fire.mp3"></audio>
+            <audio id="theme" src="audio/winterMorningTheme.mp3"></audio>
+            <audio id="blizzard" src="audio/blizzard1.mp3"></audio>
+            <img id="sky" src="images/vrscenes/morningSky.jpg">
+            <img id="lexicon" src="images/vrscenes/lexicon.png">
+            <img id="lexiconNM" src="images/vrscenes/lexiconNormalMap.png">
+            <img id="brand" src="images/logo.png">
+            <img id="play" src="images/vrscenes/play.png">
+            <img id="pause" src="images/vrscenes/pause.png">
+        </a-assets>
+
+        <!-- Misc Lights -->
+        <a-entity light="intensity: 1; color: white; distance: 10000; castShadow: true"
+        position="-53.87964 1904.34038 -1597.50555"></a-entity>
+
+        <!-- Sky -->
+        <a-sky src="#sky"
+        position="0 0 0"
+        scale="15 15 15"
+        animation="property: rotation; to: 0 360 0; dur: 1500000; easing: linear; loop: true;"></a-sky>
+
+        <!-- Camera -->
+        <a-entity camera
+        position="792.778 -476.397 1853.206"
+        wasd-controls="acceleration: 0; adEnabled: false; wsEnabled: false;"
+        look-controls="pointerLockEnabled: true;">
+            <a-cursor color="white"></a-cursor>
+        </a-entity>
+
+        <!-- (Plane) Spawn -->
+        <a-plane gltf-model="#spawn"
+        position="792.778 -480.397 1853.206"
+        particle-system="preset: snow; size: 0.5; particleCount: 2000; maxAge: 4; opacity: 0.5; color: white;"
+        scale="1.3 1.3 1.3">
+            <a-entity light="type: point; intensity: 3; color: blue; distance: 10; castShadow:true;"
+            position=" 0 0.733 0"></a-entity>
+        </a-plane>
+
+        <!-- Video -->
+        <a-video src="#berserkVideo"
+        width="16" height="9"
+        position="790 -467.53007 1834.22734"
+        material="side: front; dithering: false; fog: false"
+        rotation="20 0 0">
+            <!-- PlaynPause -->
+            <a-image play-pause
+            id="videoControls"
+            src="#play"
+            position="0 -4.4 1"
+            scale="3 3 3"
+            material="alphaTest: 0.6;"></a-image>
+        </a-video>
+
+        <!-- Campfire -->
+        <a-entity camp
+        gltf-model="#campfire"
+        position="792.714 -479.719 1844.379"
+        scale="1.25 1.25 1.25"
+        shadow="cast: true;">
+            <a-entity id="camplight"
+            light="type: point; intensity: 2; color: orange; distance: 10; castShadow:true;"
+            position="-0.060 0.460 0.000"></a-entity>
+        </a-entity>
+
+        <!-- (Sphere) Puck -->
+        <a-sphere puck
+        color="cyan"
+        position="790.319 -476.081 1844.111"
+        scale="0.25 0.25 0.25"
+        material="blending: additive"
+        geometry="primitive: icosahedron"
+        shadow="cast: true;">
+            <a-entity light="type: spot; color: cyan; distance: 1"
+            position="0 0 2.11033"></a-entity>
+            <a-entity light="type: spot; color: cyan; distance: 1"
+            position="0 0 -1.96133" rotation="180 0 0"></a-entity>
+        </a-sphere>
+
+        <!-- (Box) Lexicon -->
+        <a-box lexicon
+        sound="src: #lexiconHumming; autoplay: on; refDistance: 5; volume: 0.1; loop: on;"
+        src="#lexicon"
+        normal-map="#lexiconNM"
+        position="788.176 -476.747 1845.400"
+        rotation="0 -45 -8"
+        scale="0.7 0.7 0.7"
+        shadow="cast: true;"></a-box>
+        
+        <!-- Stand -->
+        <a-entity gltf-model="#stand"
+        position="777.611 -480.015 1834.826"
+        rotation="0 -45 0"
+        scale="0.03 0.03 0.03"
+        shadow="cast: true;"></a-entity>
+
+        <!-- The Dragon Slayer -->
+        <a-entity slayer
+        gltf-model="#dragonslayer"
+        position="795.660 -480.435 1844.632"
+        rotation="10.220 145.000 120.000"
+        scale="10 10 10"
+        shadow="cast: true;"></a-entity>
+
+        <!-- Brand of Sacrifice -->
+        <!-- Takes user back to landing page -->
+        <a-image brand
+        src="#brand"
+        position="796.508 -475.485 1844.882"
+        rotation="-10 -35.7 -5"
+        scale="1 2 1"></a-image>
+
+        <!-- (Cylinder) Beacon -->
+        <a-cylinder color="cyan"
+        position="31.319 2832 -1172.902"
+        material="emissive: cyan; depthTest: false; depthWrite: false; dithering: false; fog: false; roughness: 0"
+        geometry="height: 5000; radius: 30; segmentsHeight: 8; segmentsRadial: 8"></a-cylinder>
+
+        <!-- Mountain -->
+        <a-entity gltf-model="#mountain"
+        position="-26 0 0"
+        rotation="0 180 0"
+        scale="1 1 1"
+        shadow="receive: true;"></a-entity>
+    </a-scene>
+</body>
+</html>

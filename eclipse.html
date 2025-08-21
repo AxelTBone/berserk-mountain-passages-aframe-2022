@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+    <script src="https://cdn.rawgit.com/donmccurdy/aframe-extras/v3.13.1/dist/aframe-extras.min.js"></script>
+    <script src="js/aframe.main.js"></script>
+    <title>The Mountain: Eclipse</title>
+    <!-- This is the first webpage -->
+</head>
+<body>
+    <a-scene theme
+    shadow="type: pcfsoft">
+        <a-assets>
+            <a-asset-item id="spawn" response-type="arraybuffer" src="models/magic_ring_-_blue/scene.gltf"></a-asset-item>
+            <a-asset-item id="dragonslayer" response-type="arraybuffer" src="models/berserk_dragon_slayer/scene.gltf"></a-asset-item>
+            <audio id="slayerCLANG" src="audio/slayerCLANG.mp3"></audio>
+            <audio id="theme" src="audio/eclipseTheme.mp3"></audio>
+            <audio id="blackspeech" src="audio/eyeBlackSpeech.mp3"></audio>
+            <img id="sky" src="images/vrscenes/eclipseSky.png">
+            <img id="ground" src="images/vrscenes/eclipseGround.png">
+            <img id="eyeText" src="images/vrscenes/eye.jpg">
+            <img id="brand" src="images/logo.png">
+        </a-assets>
+
+        <!-- Misc Lights -->
+        <a-entity light="type: ambient; intensity: .8; color: red;"></a-entity>
+
+        <!-- Sky -->
+        <a-sky src="#sky"
+        position="0 2000 0"
+        rotation="0 82 0"
+        scale="15 15 15"
+        animation="property: rotation; to: 0 360 0; dur: 1500000; easing: linear; loop: true;"></a-sky>
+
+        <!-- (Plane) Ground -->
+        <a-plane src="#ground"
+        position="792.778 -480.397 1853.206"
+        rotation="-90 0 0"
+        repeat="25 25"
+        scale="1000 1000 1000"
+        shadow="receive: true;"></a-plane>
+
+        <!-- Camera -->
+        <a-entity camera
+        position="792.778 -476.397 1853.206"
+        wasd-controls="acceleration: 0; adEnabled: false; wsEnabled: false;"
+        look-controls="pointerLockEnabled: true;">
+            <a-cursor color="white"></a-cursor>
+        </a-entity>
+
+        <!-- (Plane) Spawn -->
+        <a-plane gltf-model="#spawn"
+        position="792.778 -480.397 1853.206"
+        scale="1.5 1.5 1.5">
+            <a-entity light="type: point; intensity: 3; color: blue; distance: 10; castShadow:true;"
+            position=" 0 0.733 0"></a-entity>
+        </a-plane>
+
+        <!-- (Sphere) Eye -->
+        <a-sphere eye
+        src="#eyeText"
+        color="red"
+        position="790.319 -476.081 1844.111"
+        rotation="0 -90 0"
+        scale="1.25 1.25 1.25"
+        animation="property: rotation; to: 0 360 0; dur: 20000; easing: linear; loop: true;"></a-sphere>
+
+        <!-- The Dragon Slayer -->
+        <a-entity slayer
+        gltf-model="#dragonslayer"
+        position="795.660 -480.435 1844.632"
+        rotation="10.220 145.000 120.000"
+        scale="10 10 10"
+        shadow="cast: true;"></a-entity>
+
+        <!-- Brand of Sacrifice -->
+        <!-- Takes user back to landing page -->
+        <a-image brand
+        src="#brand"
+        position="796.508 -475.485 1844.882"
+        rotation="-10 -35.7 -5"
+        scale="1 2 1"></a-image>
+    </a-scene>
+</body>
+</html>
